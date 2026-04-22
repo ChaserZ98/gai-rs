@@ -6,6 +6,10 @@ authors = ["Feiyu Zheng <feiyuzheng98@gmail.com>"]
 description = "Git commit message generator powered by Rust and AI of your choice"
 license-file = "LICENSE"
 default-run = "gai"
+homepage = "https://github.com/ChaserZ98/gai-rs"
+repository = "https://github.com/ChaserZ98/gai-rs"
+documentation = "https://github.com/ChaserZ98/gai-rs"
+exclude = [".vscode/*", ".github/*"]
 
 [[bin]]
 name = "gai"
