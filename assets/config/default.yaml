@@ -1,0 +1,14 @@
+log_level: info
+max_files: 10
+max_diff_lines: 50
+model_provider:
+  type: ollama
+  model: gemma3:4b
+  addr: http://localhost:11434
+  timeout: 60
+template:
+  type: default
+  language: en
+add_unstaged: false
+no_confirm: false
+dry_run: false

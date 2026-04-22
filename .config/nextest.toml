@@ -1,0 +1,6 @@
+[test-groups]
+serial = { max-threads = 1 }
+
+[[profile.default.overrides]]
+filter = "binary(integration) and (test(ollama) or test(local_git))"
+test-group = "serial"

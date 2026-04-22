@@ -1,0 +1,66 @@
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Run Unit Tests",
+            "type": "shell",
+            "command": "cargo +nightly llvm-cov --no-report nextest --lib",
+            "group": "test",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            }
+        },
+        {
+            "label": "Run Integration Tests",
+            "type": "shell",
+            "command": "cargo llvm-cov --no-report nextest --test integration",
+            "group": "test",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            }
+        },
+        {
+            "label": "Generate lcov Coverage Report",
+            "type": "shell",
+            "command": "cargo llvm-cov report --lcov --output-path ${workspaceFolder}/target/lcov.info",
+            "group": "test",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            }
+        },
+        {
+            "label": "Generate HTML Coverage Report (overall)",
+            "type": "shell",
+            "command": "cargo llvm-cov report --html --ignore-filename-regex 'src/main.rs'",
+            "group": "test",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            }
+        },
+        {
+            "label": "Generate HTML Coverage Report (unit tests)",
+            "type": "shell",
+            "command": "cargo llvm-cov report --html --ignore-filename-regex '(src/(infra|port)/*|lib.rs|main.rs|utils.rs)'",
+            "group": "test",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            }
+        },
+        {
+            "label": "Generate HTML Coverage Report (integration tests)",
+            "type": "shell",
+            "command": "cargo llvm-cov report --html --ignore-filename-regex '(src/domain/*|main.rs|lib.rs)'",
+            "group": "test",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            }
+        },
+        {
+            "label": "Clean Coverage Artifacts",
+            "type": "shell",
+            "command": "cargo llvm-cov clean --workspace"
+        }
+    ]
+}
