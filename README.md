@@ -3,7 +3,7 @@
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![CI](https://github.com/ChaserZ98/gai-rs/actions/workflows/ci.yml/badge.svg)
 
-Gai is a CLI tool that generates AI-powered commit messages by analyzing your changes. Built with Rust, it supports various AI providers and can generate messages in multiple languages.
+Gai is a ~~rapper~~ CLI tool that generates AI-powered commit messages by analyzing your changes. Built with Rust, it supports various AI providers and can generate messages in multiple languages.
 
 ## Features
 
